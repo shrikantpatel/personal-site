@@ -14,3 +14,26 @@ export const NAV = [
   { href: '/blog/', label: 'Blog' },
   { href: '/about/', label: 'About' },
 ];
+
+// Extra search terms for repos, keyed by repo name. Add a term here to make a repo findable by topic.
+export const PROJECT_TAGS: Record<string, string[]> = {
+  'engg_loop': ['python'],
+  'dataflow-example': ['java'],
+  'java-general': ['java', 'springboot'],
+  'python': ['python'],
+  'adk_stock_market_analyst': ['python', 'ai', 'agents'],
+  'mcp_server_demo_app': ['java', 'springboot', 'ai', 'mcp'],
+  'newsletter_crew': ['python', 'ai', 'agents'],
+  'grpc-example-server': ['java', 'grpc'],
+  'springboot-wfs': ['java', 'springboot', 'geospatial', 'wfs'],
+  'shri-geospatial': ['java', 'geospatial'],
+  'cucumber-karate': ['java', 'testing'],
+  'helm': ['helm', 'kubernetes'],
+  'Java9': ['java'],
+  'kafka_offset_reset': ['java', 'springboot', 'kafka'],
+  'Glassware_HelloWorld': ['java'],
+  'Glassware_Project2': ['java'],
+  'nodejs-sample': ['javascript', 'nodejs'],
+  'nodejs_express_mysql': ['javascript', 'nodejs', 'mysql'],
+};
+

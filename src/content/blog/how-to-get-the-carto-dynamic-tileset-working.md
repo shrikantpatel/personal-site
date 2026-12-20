@@ -1,6 +1,7 @@
 ---
 title: "How to get the Carto Dynamic Tileset working"
 pubDate: 2024-09-25
+tags: ["geospatial", "carto"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2024/09/25/how-to-get-the-carto-dynamic-tileset-working/"
 ---

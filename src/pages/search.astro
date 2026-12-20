@@ -2,22 +2,20 @@
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { getRepos } from '../lib/repos';
+import { repoSearchText, postSearchText } from '../lib/search';
 
 const repos = await getRepos();
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-// Plain-text search index for each post: title, category, and body text.
+// Search index for each post: its tags and title.
 const postIndex = posts.map((post) => ({
   id: post.id,
   title: post.data.title,
   category: post.data.category,
   date: post.data.pubDate.toISOString(),
-  search: [post.data.title, post.data.category, (post.body ?? '').replace(/<[^>]+>/g, ' ')]
-    .join(' ')
-    .replace(/\s+/g, ' ')
-    .toLowerCase(),
+  search: postSearchText(post.data),
 }));
 ---
 
@@ -38,7 +36,7 @@ const postIndex = posts.map((post) => ({
     <h2>Projects <span class="count" id="projects-count"></span></h2>
     <div class="grid" id="projects-grid">
       {repos.map((repo) => (
-        <article class="card result" data-search={[repo.name, repo.description, repo.language, ...(repo.topics ?? [])].filter(Boolean).join(' ').toLowerCase()}>
+        <article class="card result" data-search={repoSearchText(repo)}>
           <h3><a href={repo.html_url} target="_blank" rel="noopener">{repo.name}</a></h3>
           <p>{repo.description ?? 'No description provided.'}</p>
           <div class="tags">

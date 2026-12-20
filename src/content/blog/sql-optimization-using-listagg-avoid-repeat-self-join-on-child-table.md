@@ -1,6 +1,7 @@
 ---
 title: "SQL optimization using LISTAGG – Avoid repeat self join on child table."
 pubDate: 2017-05-26
+tags: ["sql"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2017/05/26/sql-optimization-using-listagg-avoid-repeat-self-join-on-child-table/"
 ---

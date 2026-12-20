@@ -1,6 +1,7 @@
 ---
 title: "enq: TX – row lock contention. Deadlock –  When parent and child transaction try to update the same row."
 pubDate: 2014-02-14
+tags: ["database", "sql"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2014/02/14/row-lock-contention-deadlock-when-parent-and-child-transaction-try-to-update-the-same-row/"
 ---

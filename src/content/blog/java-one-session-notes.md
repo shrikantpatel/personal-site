@@ -1,6 +1,7 @@
 ---
 title: "Java One Session Notes"
 pubDate: 2016-09-23
+tags: ["java"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2016/09/23/java-one-session-notes/"
 ---

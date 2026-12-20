@@ -1,6 +1,7 @@
 ---
 title: "Optimizing inserts \\ updates in hibernate"
 pubDate: 2014-01-30
+tags: ["java", "hibernate"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2014/01/30/optimizing-insert-update-in-hibernate/"
 ---

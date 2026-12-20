@@ -1,6 +1,7 @@
 ---
 title: "Parallel between nurturing mind and garden"
 pubDate: 2013-07-23
+tags: ["personal"]
 category: general
 originalUrl: "https://blogshri.wordpress.com/2013/07/23/parallel-between-nurturing-mind-and-garden/"
 ---

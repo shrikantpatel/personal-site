@@ -1,6 +1,7 @@
 ---
 title: "Scala – Function vs Procedural quick sort performance comparison"
 pubDate: 2016-07-31
+tags: ["scala"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2016/07/31/scala-function-vs-procedural-quick-sort-performance-comparison/"
 ---

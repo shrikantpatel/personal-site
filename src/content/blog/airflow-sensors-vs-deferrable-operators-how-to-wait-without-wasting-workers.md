@@ -1,6 +1,7 @@
 ---
 title: "Airflow Sensors vs. Deferrable Operators: How to Wait Without Wasting Workers"
 pubDate: 2026-11-14
+tags: ["airflow", "python"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2026/11/14/airflow-sensors-vs-deferrable-operators-how-to-wait-without-wasting-workers/"
 ---

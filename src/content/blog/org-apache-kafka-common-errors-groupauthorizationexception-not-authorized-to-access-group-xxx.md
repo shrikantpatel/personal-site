@@ -1,6 +1,7 @@
 ---
 title: "org.apache.kafka.common.errors.GroupAuthorizationException: Not authorized to access group: XXX"
 pubDate: 2017-06-12
+tags: ["kafka", "java"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2017/06/12/org-apache-kafka-common-errors-groupauthorizationexception-not-authorized-to-access-group-xxx/"
 ---

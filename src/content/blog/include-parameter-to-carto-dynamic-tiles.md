@@ -1,6 +1,7 @@
 ---
 title: "Include parameter to Carto Dynamic Tiles"
 pubDate: 2024-10-23
+tags: ["geospatial", "carto"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2024/10/23/include-parameter-to-carto-dynamic-tiles/"
 ---

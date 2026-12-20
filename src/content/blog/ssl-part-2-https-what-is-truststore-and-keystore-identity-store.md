@@ -1,6 +1,7 @@
 ---
 title: "SSL Part 2 – HTTPS – What is java truststore and identity store"
 pubDate: 2014-08-24
+tags: ["ssl", "java"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2014/08/24/ssl-part-2-https-what-is-truststore-and-keystore-identity-store/"
 ---

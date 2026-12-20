@@ -1,6 +1,7 @@
 ---
 title: "Soap UI Mocking not working when using default namespace."
 pubDate: 2013-07-05
+tags: ["soapui", "xml"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2013/07/05/soap-ui-mocking-not-working-when-using-default-namespace/"
 ---

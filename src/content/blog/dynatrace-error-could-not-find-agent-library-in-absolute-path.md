@@ -1,6 +1,7 @@
 ---
 title: "DynaTrace Error – Could not find agent library in absolute path"
 pubDate: 2012-09-22
+tags: ["java", "dynatrace"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2012/09/22/dynatrace-error-could-not-find-agent-library-in-absolute-path/"
 ---

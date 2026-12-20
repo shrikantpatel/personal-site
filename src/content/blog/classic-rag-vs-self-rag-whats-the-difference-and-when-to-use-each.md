@@ -1,6 +1,7 @@
 ---
 title: "Classic RAG vs Self-RAG: what’s the difference and when to use each"
 pubDate: 2026-12-20
+tags: ["ai", "rag"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2026/12/20/classic-rag-vs-self-rag-whats-the-difference-and-when-to-use-each/"
 ---

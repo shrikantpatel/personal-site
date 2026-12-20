@@ -1,6 +1,7 @@
 ---
 title: "javax.net.ssl.SSLHandshakeException: sun.security.validator.ValidatorException: Extended key usage does not permit use for TLS client authentication"
 pubDate: 2013-05-12
+tags: ["ssl", "java"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2013/05/12/javax-net-ssl-sslhandshakeexception-sun-security-validator-validatorexception-extended-key-usage-does-not-permit-use-for-tls-client-authentication/"
 ---

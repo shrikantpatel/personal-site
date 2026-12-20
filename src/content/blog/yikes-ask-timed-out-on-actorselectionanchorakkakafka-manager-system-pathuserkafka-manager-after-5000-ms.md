@@ -1,6 +1,7 @@
 ---
 title: "Yikes! Ask timed out on [ActorSelection[Anchor(akka://kafka-manager-system/), Path(/user/kafka-manager)]] after [5000 ms]"
 pubDate: 2016-08-07
+tags: ["kafka"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2016/08/07/yikes-ask-timed-out-on-actorselectionanchorakkakafka-manager-system-pathuserkafka-manager-after-5000-ms/"
 ---

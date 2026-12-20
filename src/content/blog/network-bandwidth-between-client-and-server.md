@@ -1,6 +1,7 @@
 ---
 title: "Network bandwidth between client and server"
 pubDate: 2017-08-03
+tags: ["networking"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2017/08/03/network-bandwidth-between-client-and-server/"
 ---

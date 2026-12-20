@@ -1,6 +1,7 @@
 ---
 title: "Jibx + xsi:nil=”true”"
 pubDate: 2013-07-07
+tags: ["java", "jibx"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2013/07/07/jibx-xsiniltrue/"
 ---

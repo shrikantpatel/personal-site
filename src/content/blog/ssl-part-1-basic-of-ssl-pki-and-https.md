@@ -1,6 +1,7 @@
 ---
 title: "SSL Part 1 – Basic of SSL, PKI and HTTPS"
 pubDate: 2014-08-17
+tags: ["ssl"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2014/08/17/ssl-part-1-basic-of-ssl-pki-and-https/"
 ---

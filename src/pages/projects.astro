@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getRepos } from '../lib/repos';
+import { repoSearchText } from '../lib/search';
 
 // Pulled from the public GitHub API at build time. Falls back to an empty list if the call fails.
 const repos = await getRepos();
@@ -22,7 +23,7 @@ const repos = await getRepos();
 
   <div class="grid">
     {repos.map((repo) => (
-      <article class="card" data-search={[repo.name, repo.description, repo.language, ...(repo.topics ?? [])].filter(Boolean).join(' ').toLowerCase()}>
+      <article class="card" data-search={repoSearchText(repo)}>
         <h3><a href={repo.html_url} target="_blank" rel="noopener">{repo.name}</a></h3>
         <p>{repo.description ?? 'No description provided.'}</p>
         <div class="tags">

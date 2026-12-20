@@ -1,6 +1,7 @@
 ---
 title: "Different network exception and their causes"
 pubDate: 2014-02-19
+tags: ["networking", "java"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2014/02/19/different-network-exception-and-their-causes/"
 ---

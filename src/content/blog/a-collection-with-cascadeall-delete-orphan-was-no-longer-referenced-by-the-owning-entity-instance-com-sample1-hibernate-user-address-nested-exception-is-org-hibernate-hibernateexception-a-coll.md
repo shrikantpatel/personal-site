@@ -1,6 +1,7 @@
 ---
 title: "A collection with cascade=”all-delete-orphan” was no longer referenced by the owning entity instance"
 pubDate: 2013-05-12
+tags: ["java", "hibernate"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2013/05/12/a-collection-with-cascadeall-delete-orphan-was-no-longer-referenced-by-the-owning-entity-instance-com-sample1-hibernate-user-address-nested-exception-is-org-hibernate-hibernateexception-a-coll/"
 ---

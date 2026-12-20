@@ -1,6 +1,7 @@
 ---
 title: "JiBX – java.util.Date – Marshalling and UnMarshalling (TimeZone)"
 pubDate: 2013-05-13
+tags: ["java", "jibx"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2013/05/13/jibx-java-util-date-marshalling-and-unmarshalling-timezone/"
 ---

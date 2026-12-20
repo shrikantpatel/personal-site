@@ -1,6 +1,7 @@
 ---
 title: "Lazy loading not happening in case of One to One relationship sharing Primary Key"
 pubDate: 2013-07-06
+tags: ["java", "hibernate"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2013/07/06/there-was-issue-developer-was-facing-where-the/"
 ---

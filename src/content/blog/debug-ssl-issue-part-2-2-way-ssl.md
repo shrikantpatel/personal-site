@@ -1,6 +1,7 @@
 ---
 title: "Debug SSL issue – part 2 (2 way SSL)"
 pubDate: 2017-05-25
+tags: ["ssl", "java"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2017/05/25/debug-ssl-issue-part-2-2-way-ssl/"
 ---

@@ -1,6 +1,7 @@
 ---
 title: "SSL Part 3 – HTTPS – Communication Type"
 pubDate: 2014-08-24
+tags: ["ssl"]
 category: technical
 originalUrl: "https://blogshri.wordpress.com/2014/08/24/ssl-part-3-https-communication-type/"
 ---
