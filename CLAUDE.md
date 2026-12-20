@@ -21,7 +21,7 @@ npm run build    # must pass before committing
 
 - `src/config.ts`: `SITE` (name, `githubUsername` = `shrikantpatel`, email) and `NAV` links.
 - `src/layouts/Layout.astro`: header, footer, and all global CSS (design tokens, cards, buttons, prose, badges).
-- `src/pages/`: `index.astro` (home), `about.astro`, `projects.astro`, `resume.astro`, `search.astro`, `blog/index.astro`, `blog/[...slug].astro`.
+- `src/pages/`: `index.astro` (home), `about.astro`, `projects.astro`, `search.astro`, `blog/index.astro`, `blog/[...slug].astro`.
 - `src/lib/repos.ts`: fetches public, non-fork, non-archived GitHub repos for `SITE.githubUsername`. Used by Projects and Search.
 - `src/content/blog/*.md`: blog posts (Astro content collection, schema in `src/content.config.ts`).
 
