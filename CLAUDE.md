@@ -44,6 +44,11 @@ draft: false                               # optional; drafts are hidden
 - When Shrikant gives a topic or draft, Claude should choose the category, pick a slug, write the frontmatter, and tidy the prose, then show him the file before committing.
 - Keep his voice: first person, practical, specific. Do not invent facts, metrics, employers, or dates he has not given.
 
+## Resume and work documents
+
+- The personal site has no resume page. Shrikant's work resume is kept outside this repo, so do not add a resume page, PDF or link back to this site unless he asks.
+- Do not put work-related documents, credentials or company details in this repo.
+
 ## Projects
 
 Projects come from GitHub automatically. To feature or hide one, change the repo on GitHub (topics, description, archive). Do not hard-code project cards unless asked.
