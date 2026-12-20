@@ -1,0 +1,155 @@
+---
+import { SITE, NAV } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = SITE.title, description = SITE.description } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title === SITE.title ? title : `${title} | ${SITE.name}`}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">{SITE.name}</a>
+      <nav aria-label="Main">
+        {NAV.map((item) => (
+          <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; {new Date().getFullYear()} {SITE.name}</p>
+    </footer>
+
+    <style is:global>
+      :root {
+        --bg: #fafaf8;
+        --fg: #1a1a1a;
+        --muted: #6b6b6b;
+        --accent: #2e6f9e;
+        --card: #ffffff;
+        --border: #e4e4e0;
+        --max: 960px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --bg: #121212;
+          --fg: #ececec;
+          --muted: #9a9a9a;
+          --accent: #6aa9d8;
+          --card: #1c1c1c;
+          --border: #2c2c2c;
+        }
+      }
+      :root[data-theme='dark'] {
+        --bg: #121212;
+        --fg: #ececec;
+        --muted: #9a9a9a;
+        --accent: #6aa9d8;
+        --card: #1c1c1c;
+        --border: #2c2c2c;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 2rem 16px;
+      }
+      a { color: var(--accent); }
+      img { max-width: 100%; height: auto; }
+
+      .site-header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        align-items: center;
+        justify-content: space-between;
+        max-width: var(--max);
+        width: 100%;
+        margin: 0 auto;
+        padding: 1.25rem 16px;
+      }
+      .brand { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 1.1rem; }
+      .site-header nav { display: flex; flex-wrap: wrap; gap: 16px; }
+      .site-header nav a { text-decoration: none; color: var(--muted); }
+      .site-header nav a:hover, .site-header nav a[aria-current='page'] { color: var(--fg); }
+
+      .site-footer {
+        border-top: 1px solid var(--border);
+        text-align: center;
+        color: var(--muted);
+        padding: 1.5rem 16px;
+        font-size: 0.9rem;
+      }
+
+      h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.2; margin: 0 0 0.5rem; }
+      h2 { font-size: 1.4rem; margin-top: 2rem; }
+      .lede { color: var(--muted); font-size: 1.1rem; margin-top: 0; }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        margin-top: 1.5rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 1.1rem 1.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+      .card h3 { margin: 0; font-size: 1.05rem; }
+      .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+      .card .meta { font-size: 0.85rem; color: var(--muted); }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+      .tag {
+        font-size: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 2px 8px;
+        color: var(--muted);
+      }
+
+      .prose { font-size: 1.05rem; }
+      .prose p, .prose ul { margin: 0 0 1rem; }
+      .post-list { list-style: none; padding: 0; }
+      .post-list li { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+      .post-list a { font-weight: 600; text-decoration: none; color: var(--fg); }
+      .post-list time { color: var(--muted); font-size: 0.9rem; }
+    </style>
+  </body>
+</html>

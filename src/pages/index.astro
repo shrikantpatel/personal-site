@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../config';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<Layout>
+  <section>
+    <h1>Hi, I'm Shrikant.</h1>
+    <p class="lede">
+      I build software and write about what I learn along the way. Browse my projects on GitHub or read the latest posts below.
+    </p>
+    <p>
+      <a href="/projects/">See my projects →</a>
+      &nbsp;·&nbsp;
+      <a href="/about/">About me →</a>
+    </p>
+  </section>
+
+  {posts.length > 0 && (
+    <section>
+      <h2>Recent writing</h2>
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li>
+            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+            <br />
+            <time datetime={post.data.pubDate.toISOString()}>
+              {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+            </time>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Layout>

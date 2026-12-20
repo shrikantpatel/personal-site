@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config';
+
+// Pulled from the public GitHub API at build time. Falls back to an empty list if the call fails.
+let repos: any[] = [];
+try {
+  const res = await fetch(
+    `https://api.github.com/users/${SITE.githubUsername}/repos?per_page=100&sort=pushed&type=owner`,
+    { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'personal-site' } },
+  );
+  if (res.ok) {
+    const all = await res.json();
+    repos = all.filter((r: any) => !r.fork && !r.archived);
+  }
+} catch {
+  repos = [];
+}
+---
+
+<Layout title="Projects" description="Projects by Shrikant Patel on GitHub">
+  <h1>Projects</h1>
+  <p class="lede">Recent public work from my GitHub.</p>
+
+  {repos.length === 0 && (
+    <p>No projects loaded yet. Set <code>githubUsername</code> in <code>src/config.ts</code> and rebuild.</p>
+  )}
+
+  <div class="grid">
+    {repos.map((repo) => (
+      <article class="card">
+        <h3><a href={repo.html_url} target="_blank" rel="noopener">{repo.name}</a></h3>
+        <p>{repo.description ?? 'No description provided.'}</p>
+        <div class="tags">
+          {repo.language && <span class="tag">{repo.language}</span>}
+          {(repo.topics ?? []).slice(0, 4).map((t: string) => <span class="tag">{t}</span>)}
+        </div>
+      </article>
+    ))}
+  </div>
+</Layout>
