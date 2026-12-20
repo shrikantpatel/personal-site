@@ -29,6 +29,7 @@ const path = Astro.url.pathname;
               {item.label}
             </a>
           ))}
+          <a class="nav-external" href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
         </nav>
       </div>
     </header>
@@ -167,6 +168,7 @@ const path = Astro.url.pathname;
         transition: background 0.2s, color 0.2s;
       }
       .site-header nav a:hover { color: var(--fg); background: var(--card); }
+      .site-header nav a.nav-external { color: var(--accent); font-weight: 600; }
       .site-header nav a[aria-current='page'] {
         color: var(--fg);
         background: var(--card);

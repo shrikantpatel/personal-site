@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import { SITE } from '../config';
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 const postCount = posts.length;
@@ -70,7 +71,9 @@ const beyond = [
 
   <p class="actions">
     <a class="btn btn-primary" href="/projects/">See my projects</a>
+    <a class="btn" href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn →</a>
   </p>
+  <p class="post-contact">Questions, or want more detail on a post? Message me on LinkedIn.</p>
 </Layout>
 
 <style>
@@ -150,4 +153,5 @@ const beyond = [
   .puzzle p { margin: 0.75rem 0 0; color: var(--muted); }
 
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2.5rem; }
+  .post-contact { color: var(--muted); font-size: 0.95rem; margin-top: 1rem; }
 </style>

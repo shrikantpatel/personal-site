@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import { SITE } from '../../config';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -20,6 +21,7 @@ const { Content } = await render(post);
     <div style="margin-top:1.5rem">
       <Content />
     </div>
+    <p class="post-contact">Questions, or want more detail on this post? <a href={SITE.linkedin} target="_blank" rel="noopener">Message me on LinkedIn</a>.</p>
     <p><a class="back-link" href="/blog/">← All posts</a></p>
   </article>
 </Layout>
