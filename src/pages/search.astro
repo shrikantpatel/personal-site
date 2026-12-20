@@ -33,6 +33,7 @@ const postIndex = posts.map((post) => ({
 
   <p class="status" id="status" aria-live="polite"></p>
 
+  <div class="results">
   <section id="projects-section" hidden>
     <h2>Projects <span class="count" id="projects-count"></span></h2>
     <div class="grid" id="projects-grid">
@@ -65,6 +66,7 @@ const postIndex = posts.map((post) => ({
       ))}
     </ul>
   </section>
+  </div>
 </Layout>
 
 <style>
@@ -91,6 +93,11 @@ const postIndex = posts.map((post) => ({
   .badge-technical { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
   .badge-general { color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 14%, transparent); }
   .post-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .results { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .results:has(> section[hidden]) { grid-template-columns: 1fr; }
+  .results .grid { grid-template-columns: 1fr; margin-top: 1rem; }
+  .results #posts-list { margin-top: 1rem; }
+  @media (max-width: 760px) { .results { grid-template-columns: 1fr; } }
   .post-list li { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.3rem; }
 </style>
 

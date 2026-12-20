@@ -1,22 +1,154 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const postCount = posts.length;
+const firstYear = Math.min(...posts.map((p) => p.data.pubDate.getFullYear()));
+const years = new Date().getFullYear() - firstYear;
+
+const beyond = [
+  {
+    icon: '🤝',
+    title: 'Volunteering',
+    text: 'I volunteer with the Dallas Chapter of Vibha, an organization that helps underprivileged kids in India.',
+    href: 'https://dallas.vibha.org',
+    link: 'Visit Vibha →',
+  },
+  {
+    icon: '🎤',
+    title: 'Toastmasters',
+    text: 'A regular member of Thumbs Up Toastmasters, sharpening my communication and leadership skills.',
+  },
+  {
+    icon: '🧩',
+    title: 'Puzzles',
+    text: 'In my spare time I solve logical and lateral thinking puzzles. Try the one below.',
+  },
+];
 ---
 
 <Layout title="About" description="About Shrikant Patel">
   <span class="eyebrow">About</span>
-  <h1>About me</h1>
-  <div class="prose">
-    <p>I love developing software. I like solving complex problems, both technical and nontechnical.</p>
-    <p>
-      In my free time, I volunteer with the Dallas Chapter of
-      <a href="https://dallas.vibha.org">Vibha</a>, an organization that helps underprivileged kids in India.
-    </p>
-    <p>
-      I am a regular member of Thumbs Up Toastmasters, which helps me improve my communication and leadership skills.
-    </p>
-    <p>In my spare time, I try solving logical and lateral thinking puzzles.</p>
-    <p>
-      My resume is available as a PDF: <a href="/resume/">view my resume</a>.
-    </p>
+  <h1>Hi, I'm <span class="gradient-text">Shrikant.</span></h1>
+  <p class="lede">
+    I love developing software. I like solving complex problems, both technical and nontechnical.
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong>{years}+</strong>
+      <span>years writing</span>
+    </div>
+    <div class="stat">
+      <strong>{postCount}</strong>
+      <span>posts and counting</span>
+    </div>
+    <div class="stat">
+      <strong>∞</strong>
+      <span>puzzles to solve</span>
+    </div>
   </div>
+
+  <h2>Beyond the code</h2>
+  <div class="focus-grid">
+    {beyond.map((b) => (
+      <article class="focus-card">
+        <span class="focus-icon" aria-hidden="true">{b.icon}</span>
+        <h3>{b.title}</h3>
+        <p>{b.text}</p>
+        {b.href && <a class="card-link" href={b.href} target="_blank" rel="noopener">{b.link}</a>}
+      </article>
+    ))}
+  </div>
+
+  <h2>Puzzle corner</h2>
+  <details class="puzzle">
+    <summary>Which is heavier: a pound of feathers or a pound of bricks?</summary>
+    <p>Neither. They weigh the same, one pound each. The trick is in the word "pound."</p>
+  </details>
+
+  <p class="actions">
+    <a class="btn btn-primary" href="/resume/">View my resume</a>
+    <a class="btn" href="/projects/">See my projects</a>
+  </p>
 </Layout>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin: 2rem 0 0;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem 1.3rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .stat strong {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+  .stat span { color: var(--muted); font-size: 0.9rem; }
+
+  .focus-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    margin-top: 1.25rem;
+  }
+  .focus-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .focus-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  .focus-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  .focus-card h3 { margin: 0 0 0.4rem; font-size: 1.1rem; font-weight: 700; }
+  .focus-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .card-link { display: inline-block; margin-top: 0.75rem; font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+
+  .puzzle {
+    margin-top: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  .puzzle summary {
+    cursor: pointer;
+    font-weight: 650;
+    list-style: none;
+  }
+  .puzzle summary::after { content: ' ＋'; color: var(--accent); }
+  .puzzle[open] summary::after { content: ' －'; }
+  .puzzle p { margin: 0.75rem 0 0; color: var(--muted); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2.5rem; }
+</style>
