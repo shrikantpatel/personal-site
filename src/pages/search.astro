@@ -1,0 +1,148 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { getRepos } from '../lib/repos';
+
+const repos = await getRepos();
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+// Plain-text search index for each post: title, category, and body text.
+const postIndex = posts.map((post) => ({
+  id: post.id,
+  title: post.data.title,
+  category: post.data.category,
+  date: post.data.pubDate.toISOString(),
+  search: [post.data.title, post.data.category, (post.body ?? '').replace(/<[^>]+>/g, ' ')]
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .toLowerCase(),
+}));
+---
+
+<Layout title="Search" description="Search projects and blog posts">
+  <span class="eyebrow">Search</span>
+  <h1>Search</h1>
+  <p class="lede">Find projects and posts by topic, language or keyword.</p>
+
+  <form class="search-form" id="search-form" action="/search/" method="get" role="search">
+    <input type="search" name="q" id="q" placeholder="Try java, kafka, ssl…" autocomplete="off" aria-label="Search term" />
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+
+  <p class="status" id="status" aria-live="polite"></p>
+
+  <section id="projects-section" hidden>
+    <h2>Projects <span class="count" id="projects-count"></span></h2>
+    <div class="grid" id="projects-grid">
+      {repos.map((repo) => (
+        <article class="card result" data-search={[repo.name, repo.description, repo.language, ...(repo.topics ?? [])].filter(Boolean).join(' ').toLowerCase()}>
+          <h3><a href={repo.html_url} target="_blank" rel="noopener">{repo.name}</a></h3>
+          <p>{repo.description ?? 'No description provided.'}</p>
+          <div class="tags">
+            {repo.language && <span class="tag">{repo.language}</span>}
+            {(repo.topics ?? []).slice(0, 4).map((t: string) => <span class="tag">{t}</span>)}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="posts-section" hidden>
+    <h2>Blog posts <span class="count" id="posts-count"></span></h2>
+    <ul class="post-list" id="posts-list">
+      {postIndex.map((p) => (
+        <li class="result" data-search={p.search}>
+          <div class="post-head">
+            <a href={`/blog/${p.id}/`}>{p.title}</a>
+            <span class={`badge badge-${p.category}`}>{p.category === 'technical' ? 'Technical' : 'General'}</span>
+          </div>
+          <time datetime={p.date}>
+            {new Date(p.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </time>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .search-form { display: flex; gap: 10px; flex-wrap: wrap; margin: 1.5rem 0 0; }
+  .search-form input {
+    flex: 1 1 260px;
+    font: inherit;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--fg);
+  }
+  .search-form input:focus { outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 2px; }
+  .search-form .btn { cursor: pointer; }
+  .status { color: var(--muted); margin: 1rem 0 0; min-height: 1.5em; }
+  .count { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+  #projects-section, #posts-section { margin-top: 2rem; }
+  .result[hidden] { display: none; }
+  .badge {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 999px;
+  }
+  .badge-technical { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .badge-general { color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 14%, transparent); }
+  .post-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .post-list li { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.3rem; }
+</style>
+
+<script define:vars={{ postIndexCount: postIndex.length }}>
+  const form = document.getElementById('search-form');
+  const input = document.getElementById('q');
+  const status = document.getElementById('status');
+  const projectsSection = document.getElementById('projects-section');
+  const postsSection = document.getElementById('posts-section');
+  const projectItems = [...document.querySelectorAll('#projects-grid .result')];
+  const postItems = [...document.querySelectorAll('#posts-list .result')];
+
+  function matches(text, term) {
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`\\b${escaped}\\b`, 'i').test(text);
+  }
+
+  function run() {
+    const term = (new URLSearchParams(window.location.search).get('q') ?? '').trim().toLowerCase();
+    input.value = term;
+    if (!term) {
+      status.textContent = 'Type a term above, or pick a topic from the home page.';
+      projectsSection.hidden = true;
+      postsSection.hidden = true;
+      return;
+    }
+    let p = 0;
+    projectItems.forEach((el) => {
+      const ok = matches(el.dataset.search ?? '', term);
+      el.hidden = !ok;
+      if (ok) p++;
+    });
+    let b = 0;
+    postItems.forEach((el) => {
+      const ok = matches(el.dataset.search ?? '', term);
+      el.hidden = !ok;
+      if (ok) b++;
+    });
+    document.getElementById('projects-count').textContent = `(${p})`;
+    document.getElementById('posts-count').textContent = `(${b})`;
+    projectsSection.hidden = p === 0;
+    postsSection.hidden = b === 0;
+    status.textContent = p + b === 0 ? `No results for "${term}".` : `Results for "${term}".`;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const term = input.value.trim();
+    const url = new URL(window.location.href);
+    url.searchParams.set('q', term);
+    window.history.replaceState(null, '', url);
+    run();
+  });
+  run();
+</script>

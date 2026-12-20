@@ -1,26 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { SITE } from '../config';
+import { getRepos } from '../lib/repos';
 
 // Pulled from the public GitHub API at build time. Falls back to an empty list if the call fails.
-let repos: any[] = [];
-try {
-  const res = await fetch(
-    `https://api.github.com/users/${SITE.githubUsername}/repos?per_page=100&sort=pushed&type=owner`,
-    { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'personal-site' } },
-  );
-  if (res.ok) {
-    const all = await res.json();
-    repos = all.filter((r: any) => !r.fork && !r.archived);
-  }
-} catch {
-  repos = [];
-}
+const repos = await getRepos();
 ---
 
 <Layout title="Projects" description="Projects by Shrikant Patel on GitHub">
+  <span class="eyebrow">Portfolio</span>
   <h1>Projects</h1>
   <p class="lede">Recent public work from my GitHub.</p>
+
+  <div class="filter-bar" id="filter-bar" hidden>
+    <span>Showing projects matching <strong id="filter-term"></strong></span>
+    <a href="/projects/">Clear filter</a>
+  </div>
 
   {repos.length === 0 && (
     <p>No projects loaded yet. Set <code>githubUsername</code> in <code>src/config.ts</code> and rebuild.</p>
@@ -28,7 +22,7 @@ try {
 
   <div class="grid">
     {repos.map((repo) => (
-      <article class="card">
+      <article class="card" data-search={[repo.name, repo.description, repo.language, ...(repo.topics ?? [])].filter(Boolean).join(' ').toLowerCase()}>
         <h3><a href={repo.html_url} target="_blank" rel="noopener">{repo.name}</a></h3>
         <p>{repo.description ?? 'No description provided.'}</p>
         <div class="tags">
@@ -39,3 +33,42 @@ try {
     ))}
   </div>
 </Layout>
+
+<style>
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin: 1.25rem 0 0;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .filter-bar[hidden] { display: none; }
+  .filter-bar strong { color: var(--fg); }
+  .filter-bar a { font-weight: 600; text-decoration: none; }
+  .card[hidden] { display: none; }
+</style>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const term = (params.get('q') ?? '').trim().toLowerCase();
+  if (term) {
+    const bar = document.getElementById('filter-bar');
+    const label = document.getElementById('filter-term');
+    if (bar && label) {
+      bar.hidden = false;
+      label.textContent = term;
+    }
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const pattern = new RegExp(`\\b${escaped}\\b`);
+    document.querySelectorAll<HTMLElement>('.card[data-search]').forEach((card) => {
+      card.hidden = !pattern.test(card.dataset.search ?? '');
+    });
+  }
+</script>

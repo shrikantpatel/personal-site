@@ -5,16 +5,33 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+const counts = {
+  all: posts.length,
+  technical: posts.filter((p) => p.data.category === 'technical').length,
+  general: posts.filter((p) => p.data.category === 'general').length,
+};
+const label = { technical: 'Technical', general: 'General' };
 ---
 
 <Layout title="Blog" description="Writing by Shrikant Patel">
+  <span class="eyebrow">Writing</span>
   <h1>Blog</h1>
+  <p class="lede">Notes on Java, data, AI and the things I debug along the way, plus the occasional personal reflection.</p>
+
+  <div class="filters" role="group" aria-label="Filter posts by category">
+    <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All <span>{counts.all}</span></button>
+    <button type="button" class="filter" data-filter="technical" aria-pressed="false">Technical <span>{counts.technical}</span></button>
+    <button type="button" class="filter" data-filter="general" aria-pressed="false">General <span>{counts.general}</span></button>
+  </div>
+
   {posts.length === 0 && <p>No posts yet.</p>}
-  <ul class="post-list">
+  <ul class="post-list" id="post-list">
     {posts.map((post) => (
-      <li>
-        <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-        <br />
+      <li data-category={post.data.category}>
+        <div class="post-head">
+          <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          <span class={`badge badge-${post.data.category}`}>{label[post.data.category]}</span>
+        </div>
         <time datetime={post.data.pubDate.toISOString()}>
           {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
         </time>
@@ -22,3 +39,60 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     ))}
   </ul>
 </Layout>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.5rem 0 0; }
+  .filter {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .filter span {
+    margin-left: 6px;
+    font-size: 0.78rem;
+    opacity: 0.7;
+  }
+  .filter:hover { color: var(--fg); }
+  .filter.is-active {
+    background: var(--grad);
+    border-color: transparent;
+    color: #fff;
+  }
+  .post-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .badge-technical { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .badge-general { color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 14%, transparent); }
+  .post-list li[hidden] { display: none; }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const items = document.querySelectorAll<HTMLLIElement>('#post-list > li');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter ?? 'all';
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      items.forEach((li) => {
+        li.hidden = f !== 'all' && li.dataset.category !== f;
+      });
+    });
+  });
+</script>

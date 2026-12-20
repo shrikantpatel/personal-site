@@ -4,7 +4,7 @@ export const SITE = {
   title: 'Shrikant Patel',
   description: 'Personal site of Shrikant Patel: projects, writing, and more.',
   // Your GitHub username. Public repos are pulled in at build time for the Projects page.
-  githubUsername: 'YOUR_GITHUB_USERNAME',
+  githubUsername: 'shrikantpatel',
   email: '',
 };
 

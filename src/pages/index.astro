@@ -1,34 +1,88 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
-import { SITE } from '../config';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
+
+const skills = [
+  { label: 'Java', href: '/search/?q=java' },
+  { label: 'Python', href: '/search/?q=python' },
+  { label: 'Spring Boot', href: '/search/?q=springboot' },
+  { label: 'Kafka', href: '/search/?q=kafka' },
+  { label: 'Airflow', href: '/search/?q=airflow' },
+  { label: 'AI agents', href: '/search/?q=ai' },
+  { label: 'LangChain4j', href: '/search/?q=langchain' },
+  { label: 'Geospatial', href: '/search/?q=geospatial' },
+  { label: 'Helm', href: '/search/?q=helm' },
+  { label: 'SSL / PKI', href: '/search/?q=ssl' },
+];
+
+const focus = [
+  {
+    icon: '⚙️',
+    title: 'Backend services',
+    text: 'Spring Boot and Java services, gRPC servers, and the unglamorous plumbing that keeps them reliable.',
+  },
+  {
+    icon: '🌊',
+    title: 'Data & pipelines',
+    text: 'Kafka consumers, Airflow DAGs, and SQL tuning, with a habit of writing down what broke and why.',
+  },
+  {
+    icon: '🤖',
+    title: 'AI agents',
+    text: 'Multi-agent workflows with CrewAI and Google ADK, RAG patterns, and MCP servers built with Spring AI.',
+  },
+];
 ---
 
 <Layout>
-  <section>
-    <h1>Hi, I'm Shrikant.</h1>
+  <section class="hero">
+    <div class="blob blob-a" aria-hidden="true"></div>
+    <div class="blob blob-b" aria-hidden="true"></div>
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <span class="eyebrow"><span class="pulse" aria-hidden="true"></span>Software developer</span>
+    <h1>Hi, I'm <span class="gradient-text shimmer">Shrikant.</span></h1>
     <p class="lede">
-      I build software and write about what I learn along the way. Browse my projects on GitHub or read the latest posts below.
+      I build software and write about what I learn along the way: Java and Python services,
+      data pipelines, AI agents, and the occasional deep dive into SSL.
     </p>
-    <p>
-      <a href="/projects/">See my projects →</a>
-      &nbsp;·&nbsp;
-      <a href="/about/">About me →</a>
-    </p>
+
+    <ul class="chips" aria-label="Skills">
+      {skills.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+    </ul>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="/projects/">See my projects →</a>
+      <a class="btn" href="/blog/">Read the blog</a>
+      <a class="btn" href="/about/">About me</a>
+    </div>
+  </section>
+
+  <section class="focus">
+    <span class="eyebrow">What I'm into</span>
+    <div class="focus-grid">
+      {focus.map((f) => (
+        <article class="focus-card">
+          <span class="focus-icon" aria-hidden="true">{f.icon}</span>
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </article>
+      ))}
+    </div>
   </section>
 
   {posts.length > 0 && (
-    <section>
-      <h2>Recent writing</h2>
+    <section class="latest">
+      <span class="eyebrow">Latest writing</span>
+      <h2>Recent posts</h2>
       <ul class="post-list">
         {posts.map((post) => (
           <li>
             <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-            <br />
             <time datetime={post.data.pubDate.toISOString()}>
               {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
             </time>
@@ -37,4 +91,150 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
       </ul>
     </section>
   )}
+
+  <section class="cta">
+    <h2>Want to build something together?</h2>
+    <p>Find my code on GitHub, or get in touch through the About page.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/shrikantpatel" target="_blank" rel="noopener">GitHub →</a>
+      <a class="btn" href="/about/">Get in touch</a>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    padding: 4.5rem 0 3rem;
+  }
+  .blob {
+    position: absolute;
+    z-index: -1;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.45;
+    pointer-events: none;
+    animation: float 14s ease-in-out infinite;
+  }
+  .blob-a { background: var(--accent); top: -180px; right: -120px; }
+  .blob-b { background: var(--accent-2); bottom: -200px; left: -160px; animation-delay: -6s; }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -24px) scale(1.06); }
+  }
+  .grid-bg {
+    position: absolute;
+    inset: -40px -20px auto;
+    height: 380px;
+    z-index: -1;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at 30% 30%, #000 0%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at 30% 30%, #000 0%, transparent 70%);
+    opacity: 0.6;
+  }
+  .pulse {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    margin-right: 10px;
+    vertical-align: middle;
+    box-shadow: 0 0 0 0 var(--accent-2);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 60%, transparent); }
+    70% { box-shadow: 0 0 0 10px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+  .hero h1 { font-size: clamp(2.6rem, 8vw, 4.8rem); }
+  .shimmer {
+    background-size: 200% auto;
+    animation: shimmer 6s linear infinite;
+  }
+  @keyframes shimmer {
+    to { background-position: 200% center; }
+  }
+  .chips {
+    list-style: none;
+    padding: 0;
+    margin: 1.75rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chips a { color: inherit; text-decoration: none; }
+  .chips li {
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    transition: color 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .chips li:hover, .chips li:focus-within {
+    color: var(--fg);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    transform: translateY(-2px);
+  }
+
+  .focus { margin-top: 4rem; }
+  .focus h2, .latest h2, .cta h2 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+  .focus-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    margin-top: 1.25rem;
+  }
+  .focus-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .focus-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  .focus-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  .focus-card h3 { margin: 0 0 0.4rem; font-size: 1.1rem; font-weight: 700; }
+  .focus-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  .latest { margin-top: 4rem; }
+  .cta {
+    margin-top: 4.5rem;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(500px 200px at 50% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+      var(--card);
+    box-shadow: var(--shadow);
+  }
+  .cta p { color: var(--muted); margin: 0 0 1.5rem; }
+  .cta .actions { justify-content: center; margin-top: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .pulse, .shimmer { animation: none; }
+  }
+</style>
